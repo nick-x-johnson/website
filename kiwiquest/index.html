@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Kiwi Quest • The road to Fern City</title>
+<style>
+@font-face{font-family:Quest;src:url(logo.woff2)}@font-face{font-family:Soft;src:url(body.woff2)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:none;user-select:none}
+body{margin:0;overflow:hidden;background:#84c9bc;font:17px Soft,sans-serif;color:#fff9df;--ink:#163e37;--edge:clamp(14px,2.4vw,44px);--control:clamp(110px,18vmin,165px)}
+canvas{width:100%;height:100%;position:fixed;inset:0;cursor:grab}canvas:active{cursor:grabbing}
+button{display:grid;place-items:center;border:none;font:inherit;cursor:pointer;color:inherit;padding:0;background:none}
+button:active{scale:.95}button:hover{filter:brightness(1.07)}button:focus-visible{outline:4px solid #ffbe3c}
+[hidden]{display:none!important}
+svg{width:26px;height:26px;overflow:visible;fill:currentColor}
+header{position:fixed;top:max(21px,env(safe-area-inset-top));left:var(--edge);right:var(--edge);display:flex;align-items:center;gap:11px;pointer-events:none}
+header button{pointer-events:auto}
+h1{font:clamp(32px,4vw,66px)/.95 Quest;margin:0 auto 0 0;color:#fff7ce;transform:rotate(-4deg) skew(-5deg);letter-spacing:-.045em;-webkit-text-stroke:.16em #17392a;paint-order:stroke fill;filter:drop-shadow(1px 4px #153127) drop-shadow(0 4px 4px #13342d58)}
+h1 span{color:#ffcf47}h1 svg{width:.86em;height:.86em;position:absolute;right:-.72em;top:-.2em}
+.dark{background:linear-gradient(#244c42f5,#113731f5);border:2px solid #ffffff6b;box-shadow:0 4px 0 #0e261f7a,0 5px 14px #15292130;border-radius:40px}
+.round{width:49px;height:49px;font:28px Quest}
+#cash{height:49px;padding:0 17px 0 9px;display:flex;gap:9px;font:24px Quest}
+.coin{font:23px Quest;background:#ffbd29;display:grid;place-items:center;border-radius:50%;width:32px;height:32px;border:3px solid #ffe977;color:#e68d16;box-shadow:inset 0 2px #d88416,0 3px #bd6c1c;text-shadow:0 1px #ffdc58}
+#nav{position:fixed;top:max(24px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:10px;padding:10px 17px;background:#153e34ee;font-size:16px;line-height:1.1}
+#nav svg{width:20px;height:23px;color:#ffcd43}
+#meters{border-left:1px solid #ffffff47;padding-left:11px;color:#ffdc63}
+#pad{position:fixed;left:var(--edge);bottom:var(--edge);width:var(--control);aspect-ratio:1;border-radius:50%;border:3px solid #ffffdfaf;background:#12382f69;box-shadow:inset 0 0 18px #1a333155,0 4px 7px #102e2150;cursor:pointer;display:grid;place-items:center}
+#pad>svg{position:absolute;width:100%;height:100%}
+#nub{width:54%;aspect-ratio:1;background:linear-gradient(#ffffe7,#ebdab0);border:3px solid white;box-shadow:inset 0 -4px #ddbd87,0 4px 6px #102d2c66;border-radius:50%;display:grid;place-items:center}
+#nub svg{width:48%;height:48%;color:#8da978}
+#actions{position:fixed;right:var(--edge);bottom:calc(var(--edge) + 6px);display:flex;align-items:end;gap:16px}
+.action{font:clamp(14px,2vmin,21px) Quest;text-transform:uppercase;align-content:center;gap:4px;aspect-ratio:1;width:calc(var(--control)*.67);background:linear-gradient(#ffea73,#ffb62f);color:#553918;border-radius:50%;border:4px solid #fff6c9;box-shadow:inset 0 -5px #f79a21,0 5px #a1551b,0 8px 10px #12382f66}
+.action svg{width:48%;height:auto}
+#phone{width:calc(var(--control)*.51);background:linear-gradient(#58ded1,#14a594);border-color:#cbfff5;box-shadow:inset 0 -4px #078678,0 5px #14594c,0 8px 9px #103e3744;color:white;font-size:clamp(11px,1.64vmin,17px)}
+#keys,#use,#toast,#ride{position:fixed;left:50%;transform:translateX(-50%);white-space:nowrap}
+#keys,#use,#ride{bottom:var(--edge)}
+#keys{display:flex;align-items:center;gap:7px;padding:10px 17px;background:#153e34dc;font-size:14px}
+kbd{font:14px Soft;border-radius:5px;background:#fff9e1;color:#315247;padding:1px 5px}
+kbd:not(:first-child){margin-left:7px}
+#use,.cta{font:22px Quest;border-radius:28px;padding:12px 23px;background:#ffd24d;color:#493015;border:3px solid #fff2be;box-shadow:0 5px #c67526,0 7px 14px #352c212e}
+#toast{top:16%;padding:11px 19px;background:#fffce9;color:#245446;border-radius:20px;box-shadow:0 3px 9px #152d273a;font-size:16px;max-width:87vw;white-space:normal;text-align:center;pointer-events:none}
+#ride{padding:12px 22px}#veil{position:fixed;inset:0;display:grid;place-items:center;background:#0a2e2975;backdrop-filter:blur(4px)}
+article{position:relative;padding:29px 19px 20px;width:min(390px,93vw);max-height:94dvh;background:#fff9e4;border-radius:31px;border:5px solid #fffdeb;box-shadow:0 8px #cfba88,0 14px 38px #102e2855;overflow:auto;text-align:center;color:var(--ink);touch-action:pan-y}
+article *{touch-action:pan-y}article.mobile{background:linear-gradient(155deg,#d6fbd6,#85ddd2);border:10px solid #152e2f;box-shadow:0 4px #061d21,0 17px 38px #16332f80;width:min(348px,92vw);padding:38px 16px 19px;border-radius:39px}
+.mobile:before{content:'';position:absolute;width:31%;height:18px;top:0;left:34.5%;background:#152e2f;border-radius:0 0 13px 13px}
+h2{font:31px/1.1 Quest;margin:0 12px 13px}
+p{font-size:16px;margin:10px auto 14px}
+#close{position:absolute;top:10px;right:9px;border-radius:22px;height:33px;width:33px;background:#1c58451a;font:24px Quest}
+.option{width:100%;padding:12px 13px;border-radius:16px;display:flex;gap:10px;text-align:left;background:#fff;border:2px solid #245b3517;box-shadow:0 3px #123b3021;margin:10px 0;font-size:16px}
+.option small{margin-left:auto;color:#976021;font-size:14px;white-space:nowrap}
+.option:disabled{opacity:.58;cursor:default}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:5px 0}
+.apps button{background:#ffffffc7;border-radius:22px;gap:5px;padding:13px 4px;font:18px Quest;box-shadow:0 4px #17584321}
+.apps i,.art{font:37px/1.25 system-ui}
+.art{font-size:66px}.cta{margin:20px auto 8px}
+#load{position:fixed;inset:0;background:#163e37;display:grid;place-items:center;font:32px Quest}
+@media(max-width:940px),(pointer:coarse){#keys{display:none}#use{bottom:calc(var(--edge) + var(--control) + 8px);font-size:19px}}
+@media(max-width:740px){#nav{top:77px;font-size:14px;white-space:nowrap;padding:8px 12px}#toast{top:25%}header{top:max(14px,env(safe-area-inset-top));gap:7px}.round{width:40px;height:40px}#cash{height:40px;font-size:21px;padding:0 10px 0 7px;gap:6px}.coin{width:26px;height:26px;font-size:17px}#actions{gap:10px}h1{font-size:clamp(24px,7.8vw,35px)}}
+@media(max-height:490px){:root body{--control:99px;--edge:14px}header{top:12px}#nav{top:12px;scale:.88;transform-origin:left}#use{bottom:17px}#toast{top:20%}}
+@media(max-height:490px) and (max-width:610px){#nav{top:62px}#toast{top:34%}}
+#explore{position:fixed;right:var(--edge);top:calc(max(21px,env(safe-area-inset-top)) + 65px);display:flex;align-items:center;gap:7px;font:20px Quest;padding:8px 15px 8px 11px;color:#fff4ce}
+#explore svg{color:#ffdb63}
+.tripcard{padding:13px 16px;display:flex;text-align:left;gap:16px;align-items:center;width:100%;margin:12px 0;border-radius:22px;box-shadow:0 4px #123f4425;color:white;background:linear-gradient(135deg,#00778b,#019c9d)}
+.tripcard b{font:24px Quest;display:block}.tripcard small{font-size:14px;display:block}.tripcard svg{width:60px;height:54px;flex-shrink:0}
+.tripcard.air{background:linear-gradient(120deg,#2166a6,#2987be)}.tripcard.orbit{background:linear-gradient(135deg,#433282,#7b55a8)}
+@media(max-width:740px){#explore{top:130px;padding:7px 10px;font-size:16px}#explore svg{width:20px;height:20px}}
+@media(max-height:490px){#explore{top:73px}#use{font-size:16px;padding:9px 13px}}
+#portrait{position:static;display:block;width:100%;height:auto;cursor:default;background:linear-gradient(#76d7dd,#b8e9b8 73%,#9bce69 74%);border-radius:22px}
+.looks{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:8px 0}
+.looks b{grid-column:1/-1;text-align:left;font:18px Quest}
+.look{padding:10px 1px;background:white;color:var(--ink);font:clamp(12px,3.6vw,16px) Quest;border-radius:12px;box-shadow:0 2px #e4d9af}
+.look[aria-pressed=true]{background:#186650;color:white;box-shadow:0 3px #0b4033}
+.back{background:#e0f6dc}
+#work,#energy,#saving{position:fixed;top:86px;left:var(--edge);padding:7px 12px;font-size:14px;color:#ffe085}
+#energy{top:130px;pointer-events:none}
+#saving{top:174px;pointer-events:none}
+article.mobile{width:min(406px,94vw);padding:31px 14px 15px}
+.apps{grid-template-columns:repeat(3,1fr);gap:10px}
+.apps button{display:grid;grid-template-columns:1fr;margin:0;text-align:center;line-height:1.1;font-size:clamp(14px,3.6vw,17px);padding:8px 2px;gap:2px;border-radius:15px}
+.apps i{font-size:28px;font-style:normal}
+@media(max-width:740px){#work{top:130px;font-size:13px;padding:7px 8px}#energy{top:170px}#saving{top:210px}#toast{top:28%}}
+@media(max-height:490px){#work{top:71px;font-size:12px}#energy{top:106px}#toast{top:33%}}
+@media(max-height:490px) and (max-width:610px){#work{top:108px}#energy{top:146px}}
+#friendArt{position:static;width:100px;height:88px;cursor:default;border-radius:50%;background:#ccefdc}
+.speech{padding:12px 14px;border-radius:16px;background:#ffedbb;line-height:1.38}
+@media(max-height:600px){#friendArt{display:none}}
+@media(max-width:410px){.apps button{font-size:14px}.apps{gap:8px}article.mobile{padding-inline:9px}}
+</style></head><body>
+<canvas id="game" aria-label="3D forest and Fern City. Drag to look around."></canvas>
+<header><h1>Kiwi <span>Quest</span><svg viewBox="0 0 40 40"><path d="M2 31Q4 7 33 7Q34 29 2 31Z" fill="#a1ed56" stroke="#163b2e" stroke-width="3"/><path d="M4 30L24 15" stroke="#427d2b" stroke-width="3"/></svg></h1>
+<button id="cash" class="dark" aria-label="Coin wallet"><span class="coin">★</span><span id="money">25</span></button>
+<button id="audio" class="round dark" aria-label="Toggle sound"><svg viewBox="0 0 32 32"><path d="M3 11H8L17 4V28L8 21H3Z"/><path id="waves" d="M21 11Q26 16 21 21M25 6Q34 16 25 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+<button id="help" class="round dark" aria-label="How to play">?</button></header>
+<button id="nav" class="dark" aria-label="Choose destination"><svg viewBox="0 0 24 26"><path fill-rule="evenodd" d="M12 26Q1 15 1 10A11 10 0 1 1 23 10Q23 15 12 26M12 6A4 4 0 1 0 12 14A4 4 0 1 0 12 6"/></svg><span id="place">Fern City</span><span id="meters"></span></button>
+<button id="explore" class="dark"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" stroke="currentColor" fill="none" stroke-width="3"/><path d="M24 7L19 19L8 25L13 13Z"/><circle cx="16" cy="16" r="2" fill="#194832"/></svg>Explore</button>
+<div id="pad" aria-label="Movement joystick"><svg viewBox="0 0 100 100"><path d="M44 15L50 7L56 15ZM44 85L50 93L56 85ZM15 44L7 50L15 56ZM85 44L93 50L85 56Z"/></svg><div id="nub"><svg viewBox="0 0 32 32"><path d="M2 28Q-3 8 29 2Q29 29 6 29L23 10Z"/></svg></div></div>
+<div id="actions"><button class="action" id="phone"><svg viewBox="0 0 36 36"><rect x="8" y="1" width="20" height="34" rx="5" fill="none" stroke="currentColor" stroke-width="3.7"/><circle cx="18" cy="29" r="2.1"/><rect x="14" y="5" width="8" height="2.5" rx="1"/></svg>Phone</button>
+<button class="action" id="act"><svg id="jumpicon" viewBox="0 0 40 32"><path fill="none" d="M7 18L20 5L33 18M20 7V28" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="actionName">Jump</span></button></div>
+<div id="keys" class="dark"><kbd>W A S D</kbd> Move <kbd>Drag</kbd> Look <kbd>Space</kbd> Jump <kbd>P</kbd> Phone</div>
+<button id="use" hidden></button><div class="dark" id="ride" hidden></div><div id="toast" hidden role="status"></div>
+<button id="work" class="dark" hidden></button><span id="energy" class="dark" hidden></span><span id="saving" class="dark" hidden>Browser save unavailable</span>
+<div id="veil" hidden><article role="dialog" aria-modal="true" aria-labelledby="title"><button id="close" aria-label="Close">×</button><h2 id="title"></h2><section></section></article></div><div id="load">Kiwi Quest</div><script src="game.js" type="module"></script></body></html>
+
