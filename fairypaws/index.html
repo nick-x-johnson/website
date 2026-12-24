@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Fairy Paws · Six Fairylands</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Fairy Paws. Tap a place to move, drag to turn the view, or use the arrow keys."></canvas>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs>
+<linearGradient id="wing" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset=".4" stop-color="#9ffbff"/><stop offset="1" stop-color="#e7a1ff"/></linearGradient>
+<linearGradient id="heart" x2=".2" y2="1"><stop stop-color="#ff99c6"/><stop offset="1" stop-color="#f43581"/></linearGradient>
+<g id="w"><path d="M49 42Q38 12 11 8Q1 7 5 21Q9 39 35 42Q15 41 17 52Q21 68 37 58L50 44Z" fill="url(#wing)" stroke="white" stroke-width="3"/><path d="M44 42Q22 32 15 19M43 45L27 53" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<symbol id="wings" viewBox="0 0 100 70"><use href="#w"/><use href="#w" transform="translate(100,0) scale(-1,1)"/><path d="M50 21Q53 36 66 39Q53 43 50 58Q46 43 34 39Q46 36 50 21Z" fill="#ffdd52" stroke="#fff" stroke-width="3"/></symbol>
+<symbol id="love" viewBox="0 0 100 76"><g stroke="#b591e9" stroke-width="4" fill="url(#wing)" stroke-linejoin="round"><path d="M41 57Q9 58 13 45Q3 42 4 24Q23 24 41 37ZM59 57Q91 58 87 45Q97 42 96 24Q77 24 59 37Z"/></g><path d="M50 70C-8 35 26 -5 50 20C74 -5 108 35 50 70Z" fill="url(#heart)" stroke="#cb3672" stroke-width="4"/><path d="M30 29Q32 21 39 22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></symbol>
+<symbol id="mapIcon" viewBox="0 0 48 48">
+<g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path d="M4 13L16 7L30 13L43 8L45 37L31 42L17 36L3 42Z" stroke="#96603f" fill="#ffe5a1"/><path d="M16 9L30 15L31 40L17 35" fill="#ffba61"/><path d="M6 15L15 10L16 22L5 26M32 31L43 26L43 36L32 40" fill="#73d183"/><path d="M9 33Q19 21 23 29T35 23" stroke="#ae5f45" stroke-dasharray="2 5" fill="none"/><path d="M32 26C28 21 17 11 26 5Q32 0 38 5C46 12 36 21 32 26" stroke="#c04464" fill="#ff6080"/><circle cx="32" cy="12" r="4" fill="#fff4c9"/></g></symbol>
+<symbol id="bookIcon" viewBox="0 0 48 48"><g transform="rotate(-10 24 24)" stroke-width="2.6" stroke-linejoin="round"><rect x="7" y="7" width="34" height="36" rx="6" fill="#fff9d5" stroke="#89418a"/><path d="M12 4H39Q41 4 41 7V35H13Q8 35 7 39V10Q7 4 12 4" fill="#ff77ad" stroke="#aa4388"/><path d="M14 6V34" stroke="#cc4086"/><path d="M27 29C9 17 21 9 27 15C34 8 45 18 27 29" stroke="#fff4b9" fill="#ff3f80"/><path d="M19 39H26V47L22 44L19 47" fill="#b686ff"/></g></symbol>
+</defs></svg>
+<div id="loading"><div>Fairy Paws</div><small>Growing the fairy forest…</small></div>
+<header>
+<div class="row">
+<button class="counter" id="cakes" aria-label="Cupcakes and magic"><img src="art/cake.webp" alt=""><span id="cakeCount">0</span><small>/30</small></button>
+<button class="counter" id="friends" aria-label="Fairy friends"><svg><use href="#love"/></svg><span id="friendCount">0</span><small>/18</small></button>
+</div>
+<button id="place" aria-label="Choose a Fairyland"><span id="landName">Blossom Grove</span></button>
+<div class="row">
+<button class="round" id="map" title="Fairylands" aria-label="Fairylands"><svg><use href="#mapIcon"/></svg></button>
+<button class="round" id="book" title="Friendship book" aria-label="Friendship book"><svg><use href="#bookIcon"/></svg></button>
+<button class="round" id="help" aria-label="How to play">?</button>
+</div>
+</header>
+<div id="stick" aria-label="Drag to move"><i></i><i></i><i></i><i></i><div id="knob"></div></div>
+<div id="hint"><span class="keys"><b>W</b><b>A</b><b>S</b><b>D</b> &nbsp;Move</span><span class="tap">Tap to move</span><em></em>Drag to look</div>
+<div id="updown" hidden><button id="up" aria-label="Fly higher">⌃</button><button id="down" aria-label="Fly lower">⌄</button></div>
+<button id="fly"><svg><use href="#wings"/></svg><span id="flyLabel">Fly</span></button>
+<div id="toast" role="status"></div>
+<div id="veil" hidden><section role="dialog" aria-modal="true" aria-labelledby="title"><button id="close" aria-label="Close">×</button><h1 id="title"></h1><div id="inside"></div></section></div>
+<script type="module" src="game.js"></script>
+</body></html>
