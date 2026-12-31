@@ -9,4 +9,5 @@ Projects include:
 * SolarSim - A solar system model with JPL-accurate data, showing live planet positions
 * MoneySim - A dabble into financial planning
 * BlastCrater - A Warhammer 40k style battle simulator (WIP)
-* More to come
+* PaydayPaws - A fun money-management game
+* GardenStudy - My garage conversion in glorious 3D
